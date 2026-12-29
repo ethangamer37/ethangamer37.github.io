@@ -1,3 +1,3 @@
-const C='didi-v1',F=['./','index.html','three.min.js','GLTFLoader.js','manifest.webmanifest'];
-oninstall=e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)));
-onfetch=e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
+oninstall=()=>skipWaiting();
+onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(n=>caches.delete(n)))).then(()=>clients.claim()));
+onfetch=e=>e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>caches.match(e.request).then(r=>r||Response.error())));
